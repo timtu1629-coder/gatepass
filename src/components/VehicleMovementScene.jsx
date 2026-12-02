@@ -48,7 +48,7 @@ export default function VehicleMovementScene({
   };
 
   return (
-    <div className="bg-[#0d1a2f] border border-[#1a2e4d] rounded-xl overflow-hidden flex flex-col shadow-lg">
+    <div className="bg-[#0d1a2f] border border-[#1a2e4d] rounded-xl overflow-hidden flex flex-col flex-1 shadow-lg">
       {/* Header */}
       <div className="px-4 py-2.5 border-b border-[#162844] flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -79,7 +79,7 @@ export default function VehicleMovementScene({
       </div>
 
       {/* Full-Bleed Real Factory Scene + Smooth SVG Motion-Path Cars + Crisp HD HUD Cards */}
-      <div className="relative w-full aspect-[2.45/1] min-h-[290px] bg-[#0a1d24] overflow-hidden select-none">
+      <div className="relative w-full flex-1 min-h-[310px] bg-[#0a1d24] overflow-hidden select-none">
         <img
           src="/images/factory-scene.jpg"
           alt="IGMS Vehicle Movement Live Factory Scene"
@@ -196,7 +196,7 @@ export default function VehicleMovementScene({
         {/* 4. Bottom-Center: In Transit */}
         <button
           onClick={() => onFilterStatus('In Transit')}
-          className="absolute bottom-[5.5%] left-[34.5%] min-w-[148px] bg-[#1e1a12]/95 hover:bg-[#2c2516] backdrop-blur-md border border-amber-500/45 rounded-xl px-3.5 py-2 flex items-center gap-3 shadow-xl transition-all cursor-pointer text-left z-30"
+          className="absolute bottom-[6.5%] left-[34%] min-w-[156px] bg-[#1e1a12]/95 hover:bg-[#2c2516] backdrop-blur-md border border-amber-500/45 rounded-xl px-3.5 py-2.5 flex items-center gap-3 shadow-xl transition-all cursor-pointer text-left z-30"
         >
           <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 shrink-0">
             <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
