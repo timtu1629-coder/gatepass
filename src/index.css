@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background-color: #070f1e;
+    color: #e2e8f0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #091324;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e3252;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2c4875;
+}
+
+/* Live vehicle movement animations aligned with factory-scene.jpg roads */
+@keyframes pulseLive {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.25);
+  }
+}
+
+/* Yellow car moving along main horizontal factory road (right to left) */
+@keyframes factoryRoadLeft {
+  0% {
+    left: 66%;
+    top: 59%;
+    opacity: 0;
+    transform: rotate(0deg);
+  }
+  8% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    left: 16%;
+    top: 59%;
+    opacity: 0;
+    transform: rotate(0deg);
+  }
+}
+
+/* Green car entering Gate IN and curving up into factory */
+@keyframes gateInPath {
+  0% {
+    left: 3%;
+    top: 72%;
+    opacity: 0;
+    transform: rotate(-18deg);
+  }
+  12% {
+    opacity: 1;
+    left: 11%;
+    top: 68%;
+    transform: rotate(-28deg);
+  }
+  45% {
+    left: 16%;
+    top: 52%;
+    transform: rotate(-68deg);
+  }
+  75% {
+    left: 20%;
+    top: 32%;
+    transform: rotate(-55deg);
+    opacity: 1;
+  }
+  100% {
+    left: 26%;
+    top: 26%;
+    transform: rotate(-20deg);
+    opacity: 0;
+  }
+}
+
+/* Blue car exiting from factory forecourt through Gate OUT */
+@keyframes gateOutPath {
+  0% {
+    left: 48%;
+    top: 48%;
+    opacity: 0;
+    transform: rotate(8deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  55% {
+    left: 68%;
+    top: 57%;
+    transform: rotate(22deg);
+    opacity: 1;
+  }
+  85% {
+    left: 71%;
+    top: 67%;
+    transform: rotate(55deg);
+    opacity: 1;
+  }
+  100% {
+    left: 74%;
+    top: 78%;
+    transform: rotate(62deg);
+    opacity: 0;
+  }
+}
+
+/* Highway cars moving diagonally down Outside / On Road */
+@keyframes highwayRoadDown {
+  0% {
+    left: 73%;
+    top: 15%;
+    opacity: 0;
+    transform: rotate(52deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    left: 93%;
+    top: 82%;
+    opacity: 0;
+    transform: rotate(52deg);
+  }
+}
+
+/* Blue car moving up on inner right service road */
+@keyframes rightLaneUp {
+  0% {
+    left: 73%;
+    top: 56%;
+    opacity: 0;
+    transform: rotate(-102deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: 65%;
+    top: 16%;
+    opacity: 0;
+    transform: rotate(-102deg);
+  }
+}
+
+.animate-live-dot {
+  animation: pulseLive 1.8s ease-in-out infinite;
+}
+
+.anim-factory-road-left {
+  animation: factoryRoadLeft 7.5s linear infinite;
+}
+
+.anim-gate-in {
+  animation: gateInPath 8s ease-in-out infinite;
+}
+
+.anim-gate-out {
+  animation: gateOutPath 8.5s ease-in-out 2s infinite;
+}
+
+.anim-highway-1 {
+  animation: highwayRoadDown 6.5s linear infinite;
+}
+
+.anim-highway-2 {
+  animation: highwayRoadDown 6.5s linear 3.2s infinite;
+}
+
+.anim-right-lane-up {
+  animation: rightLaneUp 9s linear 1.5s infinite;
+}
