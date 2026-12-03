@@ -196,6 +196,46 @@ export default function VehicleMovementScene({
             dur="10.5s"
             begin="4.5s"
           />
+
+          {/* Animated Gate IN Barrier Arm (lifts up when green-in passes Gate IN) */}
+          <g transform="translate(148, 365)">
+            <g>
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values="0;0;-62;-62;0;0"
+                keyTimes="0;0.14;0.20;0.34;0.42;1"
+                dur="13.5s"
+                begin="1s"
+                repeatCount="indefinite"
+              />
+              <rect x="0" y="-3" width="58" height="6" rx="2" fill="#dc2626" stroke="#7f1d1d" strokeWidth="0.6" />
+              <rect x="8" y="-3" width="9" height="6" fill="#ffffff" />
+              <rect x="26" y="-3" width="9" height="6" fill="#ffffff" />
+              <rect x="44" y="-3" width="9" height="6" fill="#ffffff" />
+              <circle cx="0" cy="0" r="4" fill="#334155" stroke="#94a3b8" strokeWidth="1" />
+            </g>
+          </g>
+
+          {/* Animated Gate OUT Barrier Arm (lifts up when blue-service passes Gate OUT) */}
+          <g transform="translate(744, 365)">
+            <g>
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values="0;0;62;62;0;0"
+                keyTimes="0;0.42;0.48;0.64;0.72;1"
+                dur="13s"
+                begin="2.5s"
+                repeatCount="indefinite"
+              />
+              <rect x="-58" y="-3" width="58" height="6" rx="2" fill="#dc2626" stroke="#7f1d1d" strokeWidth="0.6" />
+              <rect x="-52" y="-3" width="9" height="6" fill="#ffffff" />
+              <rect x="-34" y="-3" width="9" height="6" fill="#ffffff" />
+              <rect x="-16" y="-3" width="9" height="6" fill="#ffffff" />
+              <circle cx="0" cy="0" r="4" fill="#334155" stroke="#94a3b8" strokeWidth="1" />
+            </g>
+          </g>
         </svg>
 
         {/* Live Gate Trigger Pulse Rings */}
