@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Factory, Car } from 'lucide-react';
+import { Car } from 'lucide-react';
 
 function RealisticCar({ id, bodyLight, bodyDark, roofColor, path, dur, begin = '0s' }) {
   const gradId = `carBody-${id}`;
@@ -206,39 +206,8 @@ export default function VehicleMovementScene({
           <div className="absolute left-[71%] top-[62%] w-10 h-10 rounded-full border-2 border-amber-400 animate-ping pointer-events-none z-20" />
         )}
 
-        {/* Crisp High-DPI HUD Overlay Cards — Cleanly Aligned */}
-        {/* 1. Top-Left: Factory */}
-        <button
-          onClick={() => onFilterStatus('Inside Factory')}
-          className="absolute top-3.5 left-3.5 min-w-[184px] bg-[#0b1528]/95 hover:bg-[#10203d] backdrop-blur-md border border-[#243c63] rounded-xl px-3.5 py-2 flex items-center gap-3 shadow-xl transition-all cursor-pointer text-left z-30"
-        >
-          <div className="w-8 h-8 rounded-lg bg-blue-500/20 border border-blue-400/35 flex items-center justify-center text-blue-400 shrink-0">
-            <Factory className="w-4 h-4" />
-          </div>
-          <div className="min-w-0">
-            <div className="text-[12.5px] font-semibold text-white leading-tight">Factory</div>
-            <div className="text-[11px] text-slate-300 flex items-center gap-1.5 mt-0.5 truncate">
-              <span>{insideFactoryCount} vehicles inside</span>
-              <span className="w-2 h-2 rounded-full bg-blue-400 inline-block shrink-0" />
-            </div>
-          </div>
-        </button>
-
-        {/* 2. Top-Right: Outside / On Road */}
-        <button
-          onClick={() => onFilterStatus('In Transit')}
-          className="absolute top-3.5 right-3.5 min-w-[196px] bg-[#0b1528]/95 hover:bg-[#10203d] backdrop-blur-md border border-[#243c63] rounded-xl px-3.5 py-2 flex items-center gap-3 shadow-xl transition-all cursor-pointer text-left z-30"
-        >
-          <div className="w-8 h-8 rounded-full bg-slate-800 border border-slate-500 flex items-center justify-center text-white shrink-0">
-            <Car className="w-4 h-4" />
-          </div>
-          <div className="min-w-0">
-            <div className="text-[12.5px] font-semibold text-white leading-tight truncate">Outside / On Road</div>
-            <div className="text-[11px] text-slate-300 mt-0.5">{inTransitCount} vehicles</div>
-          </div>
-        </button>
-
-        {/* 3. Bottom-Left: Gate IN */}
+        {/* Crisp High-DPI HUD Overlay Cards — Gate IN & Gate OUT only */}
+        {/* Bottom-Left: Gate IN */}
         <button
           onClick={handleGateInClick}
           title="Click to simulate Gate IN"
@@ -253,23 +222,7 @@ export default function VehicleMovementScene({
           </div>
         </button>
 
-        {/* 4. Bottom-Center: In Transit */}
-        <button
-          onClick={() => onFilterStatus('In Transit')}
-          className="absolute bottom-3.5 left-1/2 -translate-x-1/2 min-w-[162px] bg-[#1e1a12]/95 hover:bg-[#2c2516] backdrop-blur-md border border-amber-500/45 rounded-xl px-3.5 py-2 flex items-center gap-3 shadow-xl transition-all cursor-pointer text-left z-30"
-        >
-          <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 shrink-0">
-            <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
-              <path d="M4 19L8 5h8l4 14H4zm7-11v3h2V8h-2zm0 5v4h2v-4h-2z" />
-            </svg>
-          </div>
-          <div className="min-w-0">
-            <div className="text-[12.5px] font-semibold text-white leading-tight">In Transit</div>
-            <div className="text-[11px] text-amber-200/95 mt-0.5">{inTransitCount} vehicles</div>
-          </div>
-        </button>
-
-        {/* 5. Bottom-Right: Gate OUT */}
+        {/* Bottom-Right: Gate OUT */}
         <button
           onClick={handleGateOutClick}
           title="Click to simulate Gate OUT"
