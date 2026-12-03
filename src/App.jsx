@@ -40,8 +40,8 @@ export default function App() {
   const [activeRole, setActiveRole] = useState('HR Team');
   const [vehicles, setVehicles] = useState(INITIAL_VEHICLES);
   const [movements, setMovements] = useState(INITIAL_MOVEMENTS);
-  const [gateInToday, setGateInToday] = useState(48);
-  const [gateOutToday, setGateOutToday] = useState(42);
+  const [gateInToday, setGateInToday] = useState(4);
+  const [gateOutToday, setGateOutToday] = useState(3);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('All');
@@ -152,8 +152,8 @@ export default function App() {
   const handleResetData = () => {
     setVehicles(INITIAL_VEHICLES);
     setMovements(INITIAL_MOVEMENTS);
-    setGateInToday(48);
-    setGateOutToday(42);
+    setGateInToday(4);
+    setGateOutToday(3);
     setStatusFilter('All');
     setSearchQuery('');
   };

@@ -242,7 +242,7 @@ export default function VehicleMovementScene({
         <button
           onClick={handleGateInClick}
           title="Click to simulate Gate IN"
-          className="absolute bottom-[4.5%] left-[4%] min-w-[172px] bg-[#092420]/95 hover:bg-[#0d332d] backdrop-blur-md border border-emerald-500/45 rounded-xl px-3.5 py-2 flex items-center gap-3 shadow-xl transition-all cursor-pointer text-left z-30"
+          className="absolute bottom-[9.5%] left-[6%] min-w-[178px] bg-[#092420]/95 hover:bg-[#0d332d] backdrop-blur-md border border-emerald-500/45 rounded-xl px-3.5 py-2.5 flex items-center gap-3 shadow-xl transition-all cursor-pointer text-left z-30"
         >
           <div className="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-white shrink-0 shadow-[0_0_10px_rgba(16,185,129,0.5)]">
             <Car className="w-4 h-4" />
@@ -256,7 +256,7 @@ export default function VehicleMovementScene({
         {/* 4. Bottom-Center: In Transit */}
         <button
           onClick={() => onFilterStatus('In Transit')}
-          className="absolute bottom-[6.5%] left-[34%] min-w-[156px] bg-[#1e1a12]/95 hover:bg-[#2c2516] backdrop-blur-md border border-amber-500/45 rounded-xl px-3.5 py-2.5 flex items-center gap-3 shadow-xl transition-all cursor-pointer text-left z-30"
+          className="absolute bottom-[12.5%] left-[35%] min-w-[162px] bg-[#1e1a12]/95 hover:bg-[#2c2516] backdrop-blur-md border border-amber-500/45 rounded-xl px-3.5 py-2.5 flex items-center gap-3 shadow-xl transition-all cursor-pointer text-left z-30"
         >
           <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 shrink-0">
             <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
@@ -273,7 +273,7 @@ export default function VehicleMovementScene({
         <button
           onClick={handleGateOutClick}
           title="Click to simulate Gate OUT"
-          className="absolute bottom-[4.5%] right-[21.5%] min-w-[172px] bg-[#0b1528]/95 hover:bg-[#122240] backdrop-blur-md border border-[#2a4269] rounded-xl px-3.5 py-2 flex items-center gap-3 shadow-xl transition-all cursor-pointer text-left z-30"
+          className="absolute bottom-[9.5%] right-[22.5%] min-w-[178px] bg-[#0b1528]/95 hover:bg-[#122240] backdrop-blur-md border border-[#2a4269] rounded-xl px-3.5 py-2.5 flex items-center gap-3 shadow-xl transition-all cursor-pointer text-left z-30"
         >
           <div className="w-8 h-8 rounded-full bg-slate-800 border border-slate-500 flex items-center justify-center text-white shrink-0">
             <Car className="w-4 h-4" />

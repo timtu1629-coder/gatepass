@@ -1,4 +1,4 @@
-const BASE_VEHICLES = [
+export const INITIAL_VEHICLES = [
   {
     id: 1,
     regNo: 'HR 26 DK 4587',
@@ -63,10 +63,10 @@ const BASE_VEHICLES = [
     department: 'Finance',
     gateOutTime: '10:05 AM',
     expectedReturn: '02:30 PM',
-    status: 'Inside Factory',
+    status: 'Available',
     passNo: 'GP-0158',
     phone: '+91 98112 34505',
-    destination: 'Admin Parking Zone',
+    destination: 'Standby Pool',
     purpose: 'Bank & Compliance Visit',
   },
   {
@@ -83,93 +83,78 @@ const BASE_VEHICLES = [
     destination: 'Standby Pool',
     purpose: 'Ready for Assignment',
   },
+  {
+    id: 7,
+    regNo: 'HR 55 AQ 6610',
+    vehicleType: 'Utility Van',
+    driver: 'Karan Mehta',
+    department: 'Logistics',
+    gateOutTime: '08:15 AM',
+    expectedReturn: '11:45 AM',
+    status: 'Overdue',
+    passNo: 'GP-0160',
+    phone: '+91 98112 34507',
+    destination: 'Bawal Industrial Area',
+    purpose: 'Urgent Spare Delivery',
+  },
+  {
+    id: 8,
+    regNo: 'DL 3C BZ 8821',
+    vehicleType: 'Car (Hatchback)',
+    driver: 'Anjali Nair',
+    department: 'Admin',
+    gateOutTime: '08:30 AM',
+    expectedReturn: '12:00 PM',
+    status: 'Available',
+    passNo: 'GP-0161',
+    phone: '+91 98112 34508',
+    destination: 'Standby Pool',
+    purpose: 'Office Errands',
+  },
 ];
 
-const STATE_PREFIXES = ['HR 26', 'DL 8C', 'UP 16', 'RJ 14', 'PB 10', 'HR 55', 'DL 3C', 'UP 14', 'HR 51', 'DL 10'];
-const SERIES = ['AK', 'BM', 'CQ', 'DK', 'ET', 'FR', 'GM', 'HN', 'JP', 'KL', 'MN', 'PQ', 'RS', 'SV', 'TX', 'UV', 'WX', 'YZ'];
-const VEHICLE_TYPES = ['Car (Sedan)', 'Car (SUV)', 'Car (Hatchback)', 'Utility Van'];
-const FIRST_NAMES = [
-  'Aarav', 'Rohan', 'Priya', 'Ananya', 'Karan', 'Vikram', 'Neha', 'Sandeep', 'Pooja', 'Manoj',
-  'Deepak', 'Arjun', 'Ritu', 'Vivek', 'Harsh', 'Gaurav', 'Komal', 'Nikhil', 'Shreya', 'Rahul',
-  'Siddharth', 'Meera', 'Tarun', 'Kavita', 'Abhishek', 'Swati', 'Prashant', 'Divya', 'ankit', 'Nisha',
+export const INITIAL_MOVEMENTS = [
+  {
+    id: 'm1',
+    time: '10:15',
+    regNo: 'HR 26 DK 4587',
+    gate: 'Gate OUT',
+    statusLabel: 'In Transit',
+    type: 'out',
+  },
+  {
+    id: 'm2',
+    time: '10:08',
+    regNo: 'DL 8C AB 1234',
+    gate: 'Gate IN',
+    statusLabel: 'Inside Factory',
+    type: 'in',
+  },
+  {
+    id: 'm3',
+    time: '09:52',
+    regNo: 'RJ 14 CU 7788',
+    gate: 'Gate OUT',
+    statusLabel: 'In Transit',
+    type: 'out',
+  },
+  {
+    id: 'm4',
+    time: '09:40',
+    regNo: 'HR 26 ET 9090',
+    gate: 'Gate IN',
+    statusLabel: 'Inside Factory',
+    type: 'in',
+  },
+  {
+    id: 'm5',
+    time: '08:15',
+    regNo: 'HR 55 AQ 6610',
+    gate: 'Gate OUT',
+    statusLabel: 'Overdue',
+    type: 'out',
+  },
 ];
-const LAST_NAMES = [
-  'Sharma', 'Verma', 'Singh', 'Gupta', 'Yadav', 'Mehta', 'Nair', 'Kumar', 'Joshi', 'Tiwari',
-  'Malhotra', 'Chauhan', 'Kapoor', 'Bansal', 'Gill', 'Saxena', 'Mishra', 'Patel', 'Agarwal', 'Rao',
-];
-const DEPARTMENTS = ['Sales', 'HR', 'Purchase', 'Production', 'Finance', 'Maintenance', 'Logistics', 'Admin', 'Quality', 'Security'];
-const DESTINATIONS = [
-  'Gurugram Client Site', 'Manesar Vendor Hub', 'Faridabad Warehouse', 'Noida Sector 62',
-  'Bawal Industrial Area', 'Okhla Phase II', 'Plant Bay A-2', 'Main Assembly Block',
-  'Admin Parking Zone', 'Standby Pool', 'IMT Sohna', 'Bhiwadi Plant-2',
-];
-const PURPOSES = [
-  'Client Meeting & Demo', 'Vendor Material Pickup', 'Component Dispatch', 'Bank & Compliance Visit',
-  'Staff & Audit Inspection', 'Shift Supervisor Round', 'Urgent Spare Delivery', 'Dealer Onboarding',
-  'Supplier Quality Check', 'Lab Sample Transfer', 'Guest Pickup & Escort', 'Scheduled Maintenance',
-];
-const STATUS_POOL = [
-  'Available', 'Available', 'Available', 'Available', 'Available', 'Available',
-  'Inside Factory', 'Inside Factory', 'Inside Factory', 'Inside Factory',
-  'In Transit', 'In Transit', 'In Transit',
-  'Overdue',
-  'Maintenance',
-];
-
-function formatHourMin(totalMinutes, use12h = true) {
-  const h24 = Math.floor(totalMinutes / 60) % 24;
-  const m = totalMinutes % 60;
-  if (!use12h) {
-    return `${String(h24).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-  }
-  const period = h24 >= 12 ? 'PM' : 'AM';
-  const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
-  return `${String(h12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${period}`;
-}
-
-const GENERATED_VEHICLES = Array.from({ length: 144 }, (_, idx) => {
-  const num = idx + 7;
-  const prefix = STATE_PREFIXES[idx % STATE_PREFIXES.length];
-  const ser = SERIES[(idx * 3) % SERIES.length];
-  const digits = String(1000 + ((idx * 137) % 8999));
-  const fName = FIRST_NAMES[idx % FIRST_NAMES.length];
-  const cleanFirst = fName.charAt(0).toUpperCase() + fName.slice(1);
-  const lName = LAST_NAMES[(idx * 5) % LAST_NAMES.length];
-  const status = STATUS_POOL[idx % STATUS_POOL.length];
-  const outMin = 7 * 60 + 30 + ((idx * 7) % 240);
-  const retMin = outMin + 150 + ((idx * 15) % 180);
-
-  return {
-    id: num,
-    regNo: `${prefix} ${ser} ${digits}`,
-    vehicleType: VEHICLE_TYPES[idx % VEHICLE_TYPES.length],
-    driver: `${cleanFirst} ${lName}`,
-    department: DEPARTMENTS[idx % DEPARTMENTS.length],
-    gateOutTime: formatHourMin(outMin, true),
-    expectedReturn: formatHourMin(retMin, true),
-    status,
-    passNo: `GP-${String(153 + num).padStart(4, '0')}`,
-    phone: `+91 98112 ${String(34500 + num).padStart(5, '0')}`,
-    destination: status === 'Available' ? 'Standby Pool' : DESTINATIONS[idx % DESTINATIONS.length],
-    purpose: status === 'Available' ? 'Ready for Assignment' : PURPOSES[idx % PURPOSES.length],
-  };
-});
-
-export const INITIAL_VEHICLES = [...BASE_VEHICLES, ...GENERATED_VEHICLES];
-
-export const INITIAL_MOVEMENTS = Array.from({ length: 80 }, (_, idx) => {
-  const v = INITIAL_VEHICLES[idx % INITIAL_VEHICLES.length];
-  const isOut = v.status === 'In Transit' || v.status === 'Overdue' || idx % 2 === 0;
-  const mins = Math.max(450, 10 * 60 + 20 - idx * 3);
-  return {
-    id: `m-${idx + 1}`,
-    time: formatHourMin(mins, false),
-    regNo: v.regNo,
-    gate: isOut ? 'Gate OUT' : 'Gate IN',
-    statusLabel: isOut ? (v.status === 'Overdue' ? 'Overdue' : 'In Transit') : 'Inside Factory',
-    type: isOut ? 'out' : 'in',
-  };
-});
 
 export const STATUS_STYLES = {
   'In Transit': {
