@@ -1,7 +1,7 @@
 export const INITIAL_VEHICLES = [
   {
     id: 1,
-    regNo: 'MH 26 DK 4587',
+    regNo: 'MH 16 DK 4587',
     vehicleType: 'Car (Sedan)',
     driver: 'Rohit Sharma',
     department: 'Sales',
@@ -15,7 +15,7 @@ export const INITIAL_VEHICLES = [
   },
   {
     id: 2,
-    regNo: 'MH 08 AB 1234',
+    regNo: 'MH 12 AB 1234',
     vehicleType: 'Car (SUV)',
     driver: 'Priya Singh',
     department: 'HR',
@@ -43,7 +43,7 @@ export const INITIAL_VEHICLES = [
   },
   {
     id: 4,
-    regNo: 'MH 26 ET 9090',
+    regNo: 'MH 12 ET 9090',
     vehicleType: 'Car (Sedan)',
     driver: 'Sandeep Yadav',
     department: 'Production',
@@ -71,7 +71,7 @@ export const INITIAL_VEHICLES = [
   },
   {
     id: 6,
-    regNo: 'MH 10 FR 1122',
+    regNo: 'MH 14 FR 1122',
     vehicleType: 'Car (Sedan)',
     driver: 'Vikram Singh',
     department: 'Maintenance',
@@ -85,7 +85,7 @@ export const INITIAL_VEHICLES = [
   },
   {
     id: 7,
-    regNo: 'MH 55 AQ 6610',
+    regNo: 'MH 16 AQ 6610',
     vehicleType: 'Utility Van',
     driver: 'Karan Mehta',
     department: 'Logistics',
@@ -99,7 +99,7 @@ export const INITIAL_VEHICLES = [
   },
   {
     id: 8,
-    regNo: 'MH 03 BZ 8821',
+    regNo: 'MH 12 BZ 8821',
     vehicleType: 'Car (Hatchback)',
     driver: 'Anjali Nair',
     department: 'Admin',
@@ -117,7 +117,7 @@ export const INITIAL_MOVEMENTS = [
   {
     id: 'm1',
     time: '10:15',
-    regNo: 'MH 26 DK 4587',
+    regNo: 'MH 16 DK 4587',
     gate: 'Gate OUT',
     statusLabel: 'In Transit',
     type: 'out',
@@ -125,7 +125,7 @@ export const INITIAL_MOVEMENTS = [
   {
     id: 'm2',
     time: '10:08',
-    regNo: 'MH 08 AB 1234',
+    regNo: 'MH 12 AB 1234',
     gate: 'Gate IN',
     statusLabel: 'Inside Factory',
     type: 'in',
@@ -141,7 +141,7 @@ export const INITIAL_MOVEMENTS = [
   {
     id: 'm4',
     time: '09:40',
-    regNo: 'MH 26 ET 9090',
+    regNo: 'MH 12 ET 9090',
     gate: 'Gate IN',
     statusLabel: 'Inside Factory',
     type: 'in',
@@ -149,7 +149,7 @@ export const INITIAL_MOVEMENTS = [
   {
     id: 'm5',
     time: '08:15',
-    regNo: 'MH 55 AQ 6610',
+    regNo: 'MH 16 AQ 6610',
     gate: 'Gate OUT',
     statusLabel: 'Overdue',
     type: 'out',

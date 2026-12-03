@@ -127,12 +127,12 @@ export default function VehicleMovementScene({
         <img
           src="/images/factory-scene.jpg"
           alt="IGMS Vehicle Movement Live Factory Scene"
-          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+          className="absolute inset-0 w-full h-full object-fill pointer-events-none"
         />
 
-        {/* SVG Overlay locked 1:1 to scene dimensions */}
+        {/* SVG Overlay locked 1:1 to 16:9 image (1000x562) so cars never drift onto grass or objects */}
         <svg
-          viewBox="0 0 1000 408"
+          viewBox="0 0 1000 562"
           preserveAspectRatio="none"
           className="absolute inset-0 w-full h-full pointer-events-none z-20"
         >
@@ -142,13 +142,13 @@ export default function VehicleMovementScene({
             </filter>
           </defs>
 
-          {/* 1. Main Horizontal Road (Upper lane y=250, Right -> Left) */}
+          {/* 1. Main Horizontal Road (strictly on asphalt y=352, Right -> Left) */}
           <RealisticCar
             id="yellow-main"
             bodyLight="#facc15"
             roofColor="#eab308"
             bodyDark="#a16207"
-            path="M 645,250 L 195,250"
+            path="M 635,352 L 210,352"
             dur="11.5s"
             begin="0s"
           />
@@ -159,18 +159,18 @@ export default function VehicleMovementScene({
             bodyLight="#22c55e"
             roofColor="#16a34a"
             bodyDark="#14532d"
-            path="M 95,390 L 155,275 Q 175,245 195,200 L 222,140"
+            path="M 102,545 L 162,390 Q 178,350 194,295 L 222,205"
             dur="12s"
             begin="1s"
           />
 
-          {/* 3. Right Factory Service Road -> Gate OUT Exit Road (never crosses yellow-main) */}
+          {/* 3. Right Factory Service Road -> Gate OUT Exit Road (strictly on asphalt) */}
           <RealisticCar
             id="blue-service"
             bodyLight="#3b82f6"
             roofColor="#2563eb"
             bodyDark="#1e3a8a"
-            path="M 645,75 L 695,195 Q 705,235 695,275 L 725,390"
+            path="M 648,105 L 696,265 Q 702,310 704,365 L 720,545"
             dur="13s"
             begin="2.5s"
           />
@@ -181,7 +181,7 @@ export default function VehicleMovementScene({
             bodyLight="#f59e0b"
             roofColor="#d97706"
             bodyDark="#78350f"
-            path="M 748,118 L 835,245 L 925,395"
+            path="M 750,165 L 840,330 L 935,545"
             dur="9.5s"
             begin="0s"
           />
@@ -192,7 +192,7 @@ export default function VehicleMovementScene({
             bodyLight="#94a3b8"
             roofColor="#64748b"
             bodyDark="#334155"
-            path="M 782,115 L 870,242 L 962,395"
+            path="M 786,160 L 875,325 L 970,545"
             dur="10.5s"
             begin="4.5s"
           />
