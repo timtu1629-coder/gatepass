@@ -188,11 +188,11 @@ export default function VehicleMovementScene({
             begin="1s"
           />
 
-          {/* 3. Inner Right Service Lane DOWN -> Gate OUT Exit Road (strictly left of green-in, never crosses) */}
+          {/* 3. Inner Right Service Lane DOWN -> Gate OUT Exit Road (shifted +10px right off garden, still left of green-in) */}
           <RealisticCar
             id="blue-service"
             initialColorIdx={2}
-            path="M 644,95 L 674,250 Q 680,300 688,360 L 720,555"
+            path="M 654,95 L 684,250 Q 690,300 696,360 L 728,555"
             dur="13s"
             begin="2.5s"
           />
