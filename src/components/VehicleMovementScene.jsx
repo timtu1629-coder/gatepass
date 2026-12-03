@@ -175,24 +175,24 @@ export default function VehicleMovementScene({
             begin="2.5s"
           />
 
-          {/* 4. Outside / On Road Highway Inner Lane (centered on asphalt) */}
+          {/* 4. Outside / On Road Highway Inner Lane (single straight line, zero bend) */}
           <RealisticCar
             id="amber-hwy"
             bodyLight="#f59e0b"
             roofColor="#d97706"
             bodyDark="#78350f"
-            path="M 770,170 L 858,330 L 950,545"
+            path="M 768,175 L 952,555"
             dur="9.5s"
             begin="0s"
           />
 
-          {/* 5. Outside / On Road Highway Outer Lane */}
+          {/* 5. Outside / On Road Highway Outer Lane (single straight line, zero bend) */}
           <RealisticCar
             id="silver-hwy"
             bodyLight="#94a3b8"
             roofColor="#64748b"
             bodyDark="#334155"
-            path="M 788,165 L 876,325 L 966,545"
+            path="M 804,170 L 988,555"
             dur="10.5s"
             begin="4.5s"
           />
