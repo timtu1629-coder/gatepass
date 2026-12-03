@@ -108,16 +108,16 @@ export default function VehicleMovementScene({
           <button
             onClick={handleGateInClick}
             className="px-2.5 py-0.5 rounded bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 transition-colors cursor-pointer"
-            title="Simulate a vehicle entering Gate IN"
+            title="Trigger Gate IN"
           >
-            + Simulate Gate IN
+            Gate IN
           </button>
           <button
             onClick={handleGateOutClick}
             className="px-2.5 py-0.5 rounded bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 transition-colors cursor-pointer"
-            title="Simulate a vehicle exiting Gate OUT"
+            title="Trigger Gate OUT"
           >
-            + Simulate Gate OUT
+            Gate OUT
           </button>
         </div>
       </div>
