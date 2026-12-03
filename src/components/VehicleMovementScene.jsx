@@ -142,36 +142,36 @@ export default function VehicleMovementScene({
             </filter>
           </defs>
 
-          {/* 1. Main Horizontal Road (strictly on asphalt y=352, Right -> Left) */}
+          {/* 1. Main Horizontal Road (dead-center on wide asphalt y=350) */}
           <RealisticCar
             id="yellow-main"
             bodyLight="#facc15"
             roofColor="#eab308"
             bodyDark="#a16207"
-            path="M 635,352 L 210,352"
+            path="M 620,350 L 225,350"
             dur="11.5s"
             begin="0s"
           />
 
-          {/* 2. Gate IN Entry Road -> Left Driveway (strictly on asphalt) */}
+          {/* 2. Gate IN Entry Road (straight wide asphalt, stops before booth) */}
           <RealisticCar
             id="green-in"
             bodyLight="#22c55e"
             roofColor="#16a34a"
             bodyDark="#14532d"
-            path="M 102,545 L 162,390 Q 178,350 194,295 L 222,205"
-            dur="12s"
+            path="M 102,545 L 162,395"
+            dur="9s"
             begin="1s"
           />
 
-          {/* 3. Right Factory Service Road -> Gate OUT Exit Road (strictly on asphalt) */}
+          {/* 3. Right Factory Service Road (straight wide asphalt, stops before curve) */}
           <RealisticCar
             id="blue-service"
             bodyLight="#3b82f6"
             roofColor="#2563eb"
             bodyDark="#1e3a8a"
-            path="M 648,105 L 696,265 Q 702,310 704,365 L 720,545"
-            dur="13s"
+            path="M 658,105 L 702,275"
+            dur="9.5s"
             begin="2.5s"
           />
 
@@ -181,7 +181,7 @@ export default function VehicleMovementScene({
             bodyLight="#f59e0b"
             roofColor="#d97706"
             bodyDark="#78350f"
-            path="M 750,165 L 840,330 L 935,545"
+            path="M 754,170 L 842,330 L 932,545"
             dur="9.5s"
             begin="0s"
           />
@@ -192,7 +192,7 @@ export default function VehicleMovementScene({
             bodyLight="#94a3b8"
             roofColor="#64748b"
             bodyDark="#334155"
-            path="M 786,160 L 875,325 L 970,545"
+            path="M 788,165 L 876,325 L 966,545"
             dur="10.5s"
             begin="4.5s"
           />
