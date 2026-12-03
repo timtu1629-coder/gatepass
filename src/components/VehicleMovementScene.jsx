@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Car } from 'lucide-react';
 
 const CAR_PALETTES = [
@@ -11,14 +11,32 @@ const CAR_PALETTES = [
   { bodyLight: '#06b6d4', roofColor: '#0891b2', bodyDark: '#164e63' }, // Midnight Cyan
 ];
 
-function RealisticCar({ id, bodyLight, bodyDark, roofColor, path, dur, begin = '0s' }) {
+function RealisticCar({ id, initialColorIdx = 0, path, dur, begin = '0s' }) {
+  const [colorIdx, setColorIdx] = useState(initialColorIdx);
+  const motionRef = useRef(null);
+
+  useEffect(() => {
+    const el = motionRef.current;
+    if (!el) return;
+    const handleRepeat = () => {
+      setColorIdx((prev) => {
+        let next = Math.floor(Math.random() * CAR_PALETTES.length);
+        if (next === prev) next = (prev + 1) % CAR_PALETTES.length;
+        return next;
+      });
+    };
+    el.addEventListener('repeatEvent', handleRepeat);
+    return () => el.removeEventListener('repeatEvent', handleRepeat);
+  }, []);
+
+  const { bodyLight, bodyDark, roofColor } = CAR_PALETTES[colorIdx];
   const gradId = `carBody-${id}`;
   const glassId = `carGlass-${id}`;
   const beamId = `carBeam-${id}`;
 
   return (
     <g>
-      <animateMotion dur={dur} begin={begin} repeatCount="indefinite" rotate="auto" path={path} />
+      <animateMotion ref={motionRef} dur={dur} begin={begin} repeatCount="indefinite" rotate="auto" path={path} />
       <animate
         attributeName="opacity"
         values="0;1;1;0"
@@ -88,16 +106,6 @@ export default function VehicleMovementScene({
   onFilterStatus,
 }) {
   const [gatePulse, setGatePulse] = useState(null);
-  const [carColors, setCarColors] = useState([0, 1, 2, 3, 4]);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCarColors((prev) =>
-        prev.map(() => Math.floor(Math.random() * CAR_PALETTES.length))
-      );
-    }, 5500);
-    return () => clearInterval(timer);
-  }, []);
 
   const handleGateInClick = () => {
     setGatePulse('in');
@@ -165,7 +173,7 @@ export default function VehicleMovementScene({
           {/* 1. Main Horizontal Road Upper Lane (Right -> Left, full track) */}
           <RealisticCar
             id="yellow-main"
-            {...CAR_PALETTES[carColors[0]]}
+            initialColorIdx={0}
             path="M 645,342 L 205,342"
             dur="11.5s"
             begin="0s"
@@ -174,7 +182,7 @@ export default function VehicleMovementScene({
           {/* 2. Gate IN Entry Road -> Lower Main Road -> Outer Right Service Lane UP */}
           <RealisticCar
             id="green-in"
-            {...CAR_PALETTES[carColors[1]]}
+            initialColorIdx={1}
             path="M 122,555 L 154,395 Q 162,360 205,360 L 664,360 Q 704,360 702,250 L 664,95"
             dur="16s"
             begin="1s"
@@ -183,7 +191,7 @@ export default function VehicleMovementScene({
           {/* 3. Inner Right Service Lane DOWN -> Gate OUT Exit Road (opposite lane, zero collision) */}
           <RealisticCar
             id="blue-service"
-            {...CAR_PALETTES[carColors[2]]}
+            initialColorIdx={2}
             path="M 646,95 L 686,250 Q 694,300 704,360 L 738,555"
             dur="13s"
             begin="2.5s"
@@ -192,7 +200,7 @@ export default function VehicleMovementScene({
           {/* 4. Outside / On Road Highway Inner Lane (shifted right onto asphalt) */}
           <RealisticCar
             id="amber-hwy"
-            {...CAR_PALETTES[carColors[3]]}
+            initialColorIdx={3}
             path="M 786,175 L 974,555"
             dur="9.5s"
             begin="0s"
@@ -201,7 +209,7 @@ export default function VehicleMovementScene({
           {/* 5. Outside / On Road Highway Outer Lane (shifted right onto asphalt) */}
           <RealisticCar
             id="silver-hwy"
-            {...CAR_PALETTES[carColors[4]]}
+            initialColorIdx={4}
             path="M 820,170 L 998,535"
             dur="10.5s"
             begin="4.5s"
