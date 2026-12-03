@@ -122,12 +122,12 @@ export default function VehicleMovementScene({
         </div>
       </div>
 
-      {/* Full-Bleed Real Factory Scene + Realistic 3D-Shaded Motion Cars + Crisp HD HUD Cards */}
+      {/* Full-Bleed Clean Factory Scene + Realistic 3D-Shaded Motion Cars + Crisp HD HUD Cards */}
       <div className="relative w-full flex-1 min-h-[310px] bg-[#0a1d24] overflow-hidden select-none">
         <img
           src="/images/factory-scene.jpg"
           alt="IGMS Vehicle Movement Live Factory Scene"
-          className="absolute inset-0 w-full h-full object-fill scale-y-[1.11] origin-bottom pointer-events-none"
+          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
         />
 
         {/* SVG Overlay locked 1:1 to scene dimensions */}
@@ -205,28 +205,6 @@ export default function VehicleMovementScene({
         {gatePulse === 'out' && (
           <div className="absolute left-[71%] top-[62%] w-10 h-10 rounded-full border-2 border-amber-400 animate-ping pointer-events-none z-20" />
         )}
-
-        {/* Seamless feathered patches to hide the 5 baked-in image cards */}
-        <div
-          className="absolute top-[1.5%] left-[1.5%] w-[23%] h-[19%] pointer-events-none z-10"
-          style={{ background: 'radial-gradient(ellipse at center, #143325 58%, rgba(20,51,37,0.85) 78%, transparent 100%)' }}
-        />
-        <div
-          className="absolute top-[1.5%] right-[1.5%] w-[24%] h-[19%] pointer-events-none z-10"
-          style={{ background: 'radial-gradient(ellipse at center, #143325 58%, rgba(20,51,37,0.85) 78%, transparent 100%)' }}
-        />
-        <div
-          className="absolute bottom-[7%] left-[4.5%] w-[23%] h-[19%] pointer-events-none z-10"
-          style={{ background: 'radial-gradient(ellipse at center, #153826 58%, rgba(21,56,38,0.85) 78%, transparent 100%)' }}
-        />
-        <div
-          className="absolute bottom-[10%] left-[33.5%] w-[20.5%] h-[19%] pointer-events-none z-10"
-          style={{ background: 'radial-gradient(ellipse at center, #153826 58%, rgba(21,56,38,0.85) 78%, transparent 100%)' }}
-        />
-        <div
-          className="absolute bottom-[7%] right-[20.5%] w-[23%] h-[19%] pointer-events-none z-10"
-          style={{ background: 'radial-gradient(ellipse at center, #153826 58%, rgba(21,56,38,0.85) 78%, transparent 100%)' }}
-        />
 
         {/* Crisp High-DPI HUD Overlay Cards — Cleanly Aligned */}
         {/* 1. Top-Left: Factory */}
