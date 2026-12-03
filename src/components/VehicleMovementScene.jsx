@@ -179,20 +179,20 @@ export default function VehicleMovementScene({
             begin="0s"
           />
 
-          {/* 2. Gate IN Entry Road -> Lower Main Road -> Outer Right Service Lane UP */}
+          {/* 2. Gate IN Entry Road -> Lower Main Road -> Outer Right Service Lane UP -> Turn Left into Factory */}
           <RealisticCar
             id="green-in"
             initialColorIdx={1}
-            path="M 122,555 L 154,395 Q 162,360 205,360 L 664,360 Q 704,360 702,250 L 664,95"
-            dur="16s"
+            path="M 122,555 L 154,395 Q 162,360 205,360 L 672,360 Q 712,360 710,250 L 674,105 Q 668,90 635,90 L 575,90"
+            dur="16.5s"
             begin="1s"
           />
 
-          {/* 3. Inner Right Service Lane DOWN -> Gate OUT Exit Road (opposite lane, zero collision) */}
+          {/* 3. Inner Right Service Lane DOWN (shifted right, away from factory) -> Gate OUT Exit Road */}
           <RealisticCar
             id="blue-service"
             initialColorIdx={2}
-            path="M 646,95 L 686,250 Q 694,300 704,360 L 738,555"
+            path="M 658,95 L 698,250 Q 704,300 710,360 L 742,555"
             dur="13s"
             begin="2.5s"
           />
