@@ -153,35 +153,35 @@ export default function VehicleMovementScene({
             begin="0s"
           />
 
-          {/* 2. Gate IN Entry Road (straight wide asphalt, stops before booth) */}
+          {/* 2. Gate IN Entry Road (centered on bottom-left asphalt, stops well before booth) */}
           <RealisticCar
             id="green-in"
             bodyLight="#22c55e"
             roofColor="#16a34a"
             bodyDark="#14532d"
-            path="M 102,545 L 162,395"
+            path="M 132,545 L 152,425"
             dur="9s"
             begin="1s"
           />
 
-          {/* 3. Right Factory Service Road (straight wide asphalt, stops before curve) */}
+          {/* 3. Right Factory Service Road (stops well above Gate OUT barrier pipe) */}
           <RealisticCar
             id="blue-service"
             bodyLight="#3b82f6"
             roofColor="#2563eb"
             bodyDark="#1e3a8a"
-            path="M 658,105 L 702,275"
+            path="M 656,105 L 690,235"
             dur="9.5s"
             begin="2.5s"
           />
 
-          {/* 4. Outside / On Road Highway Inner Lane */}
+          {/* 4. Outside / On Road Highway Inner Lane (centered on asphalt) */}
           <RealisticCar
             id="amber-hwy"
             bodyLight="#f59e0b"
             roofColor="#d97706"
             bodyDark="#78350f"
-            path="M 754,170 L 842,330 L 932,545"
+            path="M 770,170 L 858,330 L 950,545"
             dur="9.5s"
             begin="0s"
           />
