@@ -153,14 +153,14 @@ export default function VehicleMovementScene({
             begin="0s"
           />
 
-          {/* 2. Gate IN Entry Road -> Lower Main Road Lane (Left -> Right, full continuous track) */}
+          {/* 2. Gate IN Entry Road -> Lower Main Road -> Right Exit Road (fades out at bottom) */}
           <RealisticCar
             id="green-in"
             bodyLight="#22c55e"
             roofColor="#16a34a"
             bodyDark="#14532d"
-            path="M 122,555 L 154,395 Q 162,360 205,360 L 645,360"
-            dur="13.5s"
+            path="M 122,555 L 154,395 Q 162,360 205,360 L 665,360 Q 705,360 715,405 L 742,555"
+            dur="15.5s"
             begin="1s"
           />
 
