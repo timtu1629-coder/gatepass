@@ -206,11 +206,33 @@ export default function VehicleMovementScene({
           <div className="absolute left-[71%] top-[62%] w-10 h-10 rounded-full border-2 border-amber-400 animate-ping pointer-events-none z-20" />
         )}
 
-        {/* Crisp High-DPI HUD Overlay Cards (sized 1:1 to completely cover baked-in cards) */}
+        {/* Seamless feathered patches to hide the 5 baked-in image cards */}
+        <div
+          className="absolute top-[1.5%] left-[1.5%] w-[23%] h-[19%] pointer-events-none z-10"
+          style={{ background: 'radial-gradient(ellipse at center, #143325 58%, rgba(20,51,37,0.85) 78%, transparent 100%)' }}
+        />
+        <div
+          className="absolute top-[1.5%] right-[1.5%] w-[24%] h-[19%] pointer-events-none z-10"
+          style={{ background: 'radial-gradient(ellipse at center, #143325 58%, rgba(20,51,37,0.85) 78%, transparent 100%)' }}
+        />
+        <div
+          className="absolute bottom-[7%] left-[4.5%] w-[23%] h-[19%] pointer-events-none z-10"
+          style={{ background: 'radial-gradient(ellipse at center, #153826 58%, rgba(21,56,38,0.85) 78%, transparent 100%)' }}
+        />
+        <div
+          className="absolute bottom-[10%] left-[33.5%] w-[20.5%] h-[19%] pointer-events-none z-10"
+          style={{ background: 'radial-gradient(ellipse at center, #153826 58%, rgba(21,56,38,0.85) 78%, transparent 100%)' }}
+        />
+        <div
+          className="absolute bottom-[7%] right-[20.5%] w-[23%] h-[19%] pointer-events-none z-10"
+          style={{ background: 'radial-gradient(ellipse at center, #153826 58%, rgba(21,56,38,0.85) 78%, transparent 100%)' }}
+        />
+
+        {/* Crisp High-DPI HUD Overlay Cards — Cleanly Aligned */}
         {/* 1. Top-Left: Factory */}
         <button
           onClick={() => onFilterStatus('Inside Factory')}
-          className="absolute top-[2.8%] left-[2.2%] w-[21.5%] min-w-[180px] h-[15.5%] bg-[#0b1528] hover:bg-[#10203d] border border-[#243c63] rounded-xl px-3.5 py-2 flex items-center gap-3 shadow-xl transition-all cursor-pointer text-left z-30"
+          className="absolute top-3.5 left-3.5 min-w-[184px] bg-[#0b1528]/95 hover:bg-[#10203d] backdrop-blur-md border border-[#243c63] rounded-xl px-3.5 py-2 flex items-center gap-3 shadow-xl transition-all cursor-pointer text-left z-30"
         >
           <div className="w-8 h-8 rounded-lg bg-blue-500/20 border border-blue-400/35 flex items-center justify-center text-blue-400 shrink-0">
             <Factory className="w-4 h-4" />
@@ -227,7 +249,7 @@ export default function VehicleMovementScene({
         {/* 2. Top-Right: Outside / On Road */}
         <button
           onClick={() => onFilterStatus('In Transit')}
-          className="absolute top-[2.8%] right-[2%] w-[22.5%] min-w-[192px] h-[15.5%] bg-[#0b1528] hover:bg-[#10203d] border border-[#243c63] rounded-xl px-3.5 py-2 flex items-center gap-3 shadow-xl transition-all cursor-pointer text-left z-30"
+          className="absolute top-3.5 right-3.5 min-w-[196px] bg-[#0b1528]/95 hover:bg-[#10203d] backdrop-blur-md border border-[#243c63] rounded-xl px-3.5 py-2 flex items-center gap-3 shadow-xl transition-all cursor-pointer text-left z-30"
         >
           <div className="w-8 h-8 rounded-full bg-slate-800 border border-slate-500 flex items-center justify-center text-white shrink-0">
             <Car className="w-4 h-4" />
@@ -242,7 +264,7 @@ export default function VehicleMovementScene({
         <button
           onClick={handleGateInClick}
           title="Click to simulate Gate IN"
-          className="absolute bottom-[8.5%] left-[5.5%] w-[21%] min-w-[178px] h-[15.5%] bg-[#092420] hover:bg-[#0d332d] border border-emerald-500/45 rounded-xl px-3.5 py-2 flex items-center gap-3 shadow-xl transition-all cursor-pointer text-left z-30"
+          className="absolute bottom-3.5 left-3.5 min-w-[178px] bg-[#092420]/95 hover:bg-[#0d332d] backdrop-blur-md border border-emerald-500/45 rounded-xl px-3.5 py-2 flex items-center gap-3 shadow-xl transition-all cursor-pointer text-left z-30"
         >
           <div className="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-white shrink-0 shadow-[0_0_10px_rgba(16,185,129,0.5)]">
             <Car className="w-4 h-4" />
@@ -256,7 +278,7 @@ export default function VehicleMovementScene({
         {/* 4. Bottom-Center: In Transit */}
         <button
           onClick={() => onFilterStatus('In Transit')}
-          className="absolute bottom-[11.5%] left-[34.5%] w-[18.5%] min-w-[162px] h-[15.5%] bg-[#1e1a12] hover:bg-[#2c2516] border border-amber-500/45 rounded-xl px-3.5 py-2 flex items-center gap-3 shadow-xl transition-all cursor-pointer text-left z-30"
+          className="absolute bottom-3.5 left-1/2 -translate-x-1/2 min-w-[162px] bg-[#1e1a12]/95 hover:bg-[#2c2516] backdrop-blur-md border border-amber-500/45 rounded-xl px-3.5 py-2 flex items-center gap-3 shadow-xl transition-all cursor-pointer text-left z-30"
         >
           <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 shrink-0">
             <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
@@ -273,7 +295,7 @@ export default function VehicleMovementScene({
         <button
           onClick={handleGateOutClick}
           title="Click to simulate Gate OUT"
-          className="absolute bottom-[8.5%] right-[21.8%] w-[21%] min-w-[178px] h-[15.5%] bg-[#0b1528] hover:bg-[#122240] border border-[#2a4269] rounded-xl px-3.5 py-2 flex items-center gap-3 shadow-xl transition-all cursor-pointer text-left z-30"
+          className="absolute bottom-3.5 right-3.5 min-w-[178px] bg-[#0b1528]/95 hover:bg-[#122240] backdrop-blur-md border border-[#2a4269] rounded-xl px-3.5 py-2 flex items-center gap-3 shadow-xl transition-all cursor-pointer text-left z-30"
         >
           <div className="w-8 h-8 rounded-full bg-slate-800 border border-slate-500 flex items-center justify-center text-white shrink-0">
             <Car className="w-4 h-4" />
