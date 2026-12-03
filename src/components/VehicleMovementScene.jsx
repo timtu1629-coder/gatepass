@@ -153,24 +153,24 @@ export default function VehicleMovementScene({
             begin="0s"
           />
 
-          {/* 2. Gate IN Entry Road -> Lower Main Road -> Up Right Service Road (opposite Gate OUT) */}
+          {/* 2. Gate IN Entry Road -> Lower Main Road -> Outer Right Service Lane UP */}
           <RealisticCar
             id="green-in"
             bodyLight="#22c55e"
             roofColor="#16a34a"
             bodyDark="#14532d"
-            path="M 122,555 L 154,395 Q 162,360 205,360 L 650,360 Q 692,360 688,300 L 654,95"
+            path="M 122,555 L 154,395 Q 162,360 205,360 L 664,360 Q 704,360 702,250 L 664,95"
             dur="16s"
             begin="1s"
           />
 
-          {/* 3. Right Factory Service Road -> Bottom Exit Road (full continuous track, left of Gate OUT booth) */}
+          {/* 3. Inner Right Service Lane DOWN -> Gate OUT Exit Road (opposite lane, zero collision) */}
           <RealisticCar
             id="blue-service"
             bodyLight="#3b82f6"
             roofColor="#2563eb"
             bodyDark="#1e3a8a"
-            path="M 654,95 L 695,250 Q 702,300 706,360 L 742,555"
+            path="M 646,95 L 686,250 Q 694,300 704,360 L 738,555"
             dur="13s"
             begin="2.5s"
           />
