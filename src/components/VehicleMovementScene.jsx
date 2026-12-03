@@ -142,36 +142,36 @@ export default function VehicleMovementScene({
             </filter>
           </defs>
 
-          {/* 1. Main Horizontal Road (dead-center on wide asphalt y=350) */}
+          {/* 1. Main Horizontal Road Upper Lane (Right -> Left, full track) */}
           <RealisticCar
             id="yellow-main"
             bodyLight="#facc15"
             roofColor="#eab308"
             bodyDark="#a16207"
-            path="M 620,350 L 225,350"
+            path="M 645,342 L 205,342"
             dur="11.5s"
             begin="0s"
           />
 
-          {/* 2. Gate IN Entry Road (centered on bottom-left asphalt, stops well before booth) */}
+          {/* 2. Gate IN Entry Road -> Lower Main Road Lane (Left -> Right, full continuous track) */}
           <RealisticCar
             id="green-in"
             bodyLight="#22c55e"
             roofColor="#16a34a"
             bodyDark="#14532d"
-            path="M 132,545 L 152,425"
-            dur="9s"
+            path="M 122,555 L 154,395 Q 162,360 205,360 L 645,360"
+            dur="13.5s"
             begin="1s"
           />
 
-          {/* 3. Right Factory Service Road (stops well above Gate OUT barrier pipe) */}
+          {/* 3. Right Factory Service Road -> Bottom Exit Road (full continuous track, left of Gate OUT booth) */}
           <RealisticCar
             id="blue-service"
             bodyLight="#3b82f6"
             roofColor="#2563eb"
             bodyDark="#1e3a8a"
-            path="M 656,105 L 690,235"
-            dur="9.5s"
+            path="M 654,95 L 695,250 Q 702,300 706,360 L 742,555"
+            dur="13s"
             begin="2.5s"
           />
 
