@@ -215,15 +215,15 @@ export default function VehicleMovementScene({
             begin="4.5s"
           />
 
-          {/* Animated Gate IN Barrier Arm (lifts up when green-in passes Gate IN) */}
+          {/* Animated Gate IN Barrier Arm (100% synced to green-in dur=16.5s begin=1s) */}
           <g transform="translate(148, 365)">
             <g>
               <animateTransform
                 attributeName="transform"
                 type="rotate"
                 values="0;0;-62;-62;0;0"
-                keyTimes="0;0.14;0.20;0.34;0.42;1"
-                dur="13.5s"
+                keyTimes="0;0.14;0.19;0.30;0.36;1"
+                dur="16.5s"
                 begin="1s"
                 repeatCount="indefinite"
               />
@@ -235,14 +235,14 @@ export default function VehicleMovementScene({
             </g>
           </g>
 
-          {/* Animated Gate OUT Barrier Arm (lifts up when blue-service passes Gate OUT) */}
+          {/* Animated Gate OUT Barrier Arm (100% synced to blue-service dur=13s begin=2.5s) */}
           <g transform="translate(744, 365)">
             <g>
               <animateTransform
                 attributeName="transform"
                 type="rotate"
                 values="0;0;62;62;0;0"
-                keyTimes="0;0.42;0.48;0.64;0.72;1"
+                keyTimes="0;0.44;0.50;0.64;0.70;1"
                 dur="13s"
                 begin="2.5s"
                 repeatCount="indefinite"
