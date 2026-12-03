@@ -179,20 +179,20 @@ export default function VehicleMovementScene({
             begin="0s"
           />
 
-          {/* 2. Gate IN Entry Road -> Lower Main Road -> Outer Right Service Lane UP -> Turn Left into Factory */}
+          {/* 2. Gate IN Entry Road -> Lower Main Road -> Outer Right Service Lane UP (strictly right of blue-service) */}
           <RealisticCar
             id="green-in"
             initialColorIdx={1}
-            path="M 122,555 L 154,395 Q 162,360 205,360 L 672,360 Q 712,360 710,250 L 674,105 Q 668,90 635,90 L 575,90"
+            path="M 122,555 L 154,395 Q 162,360 205,360 L 680,360 Q 714,360 714,250 L 682,100 Q 676,88 645,88 L 590,88"
             dur="16.5s"
             begin="1s"
           />
 
-          {/* 3. Inner Right Service Lane DOWN (shifted right, away from factory) -> Gate OUT Exit Road */}
+          {/* 3. Inner Right Service Lane DOWN -> Gate OUT Exit Road (strictly left of green-in, never crosses) */}
           <RealisticCar
             id="blue-service"
             initialColorIdx={2}
-            path="M 658,95 L 698,250 Q 704,300 710,360 L 742,555"
+            path="M 644,95 L 674,250 Q 680,300 688,360 L 720,555"
             dur="13s"
             begin="2.5s"
           />
@@ -215,14 +215,14 @@ export default function VehicleMovementScene({
             begin="4.5s"
           />
 
-          {/* Animated Gate IN Barrier Arm (100% synced to green-in dur=16.5s begin=1s) */}
+          {/* Animated Gate IN Barrier Arm (lifts early at 6% before green-in reaches y=365) */}
           <g transform="translate(148, 365)">
             <g>
               <animateTransform
                 attributeName="transform"
                 type="rotate"
                 values="0;0;-62;-62;0;0"
-                keyTimes="0;0.14;0.19;0.30;0.36;1"
+                keyTimes="0;0.06;0.10;0.26;0.32;1"
                 dur="16.5s"
                 begin="1s"
                 repeatCount="indefinite"
