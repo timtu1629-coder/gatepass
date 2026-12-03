@@ -142,13 +142,13 @@ export default function VehicleMovementScene({
             </filter>
           </defs>
 
-          {/* 1. Main Horizontal Road (Right -> Left, smooth natural speed) */}
+          {/* 1. Main Horizontal Road (Top lane y=236, Right -> Left) */}
           <RealisticCar
             id="yellow-main"
             bodyLight="#facc15"
             roofColor="#eab308"
             bodyDark="#a16207"
-            path="M 655,244 L 175,244"
+            path="M 655,236 L 175,236"
             dur="11.5s"
             begin="0s"
           />
@@ -164,13 +164,13 @@ export default function VehicleMovementScene({
             begin="1s"
           />
 
-          {/* 3. Right Factory Service Road -> Main Road */}
+          {/* 3. Right Factory Service Road -> Separate Bottom Lane (y=256, zero collision) */}
           <RealisticCar
             id="blue-service"
             bodyLight="#3b82f6"
             roofColor="#2563eb"
             bodyDark="#1e3a8a"
-            path="M 668,78 L 708,204 Q 714,238 674,244 L 450,244"
+            path="M 668,78 L 706,204 Q 710,248 674,256 L 450,256"
             dur="13s"
             begin="2.5s"
           />
