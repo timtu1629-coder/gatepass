@@ -164,7 +164,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070f1e] text-slate-100 flex flex-col">
+    <div className="h-screen overflow-hidden bg-[#070f1e] text-slate-100 flex flex-col">
       <Header
         activeRole={activeRole}
         onRoleChange={setActiveRole}
@@ -172,97 +172,106 @@ export default function App() {
         onResetData={handleResetData}
       />
 
-      <div className="flex flex-1 min-h-0">
+      <div className="flex flex-1 min-h-0 overflow-hidden">
         <Sidebar activeTab={activeTab} onSelectTab={setActiveTab} />
 
-        <main className="flex-1 p-3.5 sm:p-4 bg-[#08101f] overflow-y-auto">
+        <main className="flex-1 flex flex-col min-h-0 bg-[#08101f] overflow-hidden">
           {activeTab === 'overview' && (
-            <div className="space-y-3.5 max-w-[1600px] mx-auto">
-              {/* Top 6 KPI Cards */}
-              <KpiCards
-                counts={counts}
-                activeFilter={statusFilter}
-                onFilterChange={setStatusFilter}
-              />
-
-              {/* Middle Section: 3D Animation Scene (Left) + Status Donut & Live Feed (Right) */}
-              <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5 items-stretch">
-                <div className="xl:col-span-8 flex flex-col">
-                  <VehicleMovementScene
-                    insideFactoryCount={counts.insideFactory}
-                    inTransitCount={counts.inTransit}
-                    gateInToday={gateInToday}
-                    gateOutToday={gateOutToday}
-                    onTriggerGateIn={handleTriggerGateIn}
-                    onTriggerGateOut={handleTriggerGateOut}
-                    onFilterStatus={setStatusFilter}
-                  />
-                </div>
-                <div className="xl:col-span-4 flex flex-col gap-3.5">
-                  <VehicleStatusChart
-                    counts={counts}
-                    activeFilter={statusFilter}
-                    onFilterChange={setStatusFilter}
-                  />
-                  <LiveMovementFeed
-                    movements={movements}
-                    onViewAll={() => setActiveTab('trips-transit')}
-                  />
-                </div>
+            <div className="flex flex-col flex-1 min-h-0 max-w-[1600px] w-full mx-auto">
+              {/* Fixed Top 6 KPI Cards — never scrolls, solid opaque background */}
+              <div className="shrink-0 bg-[#08101f] px-3.5 sm:px-4 pt-3.5 sm:pt-4 pb-3.5 z-20">
+                <KpiCards
+                  counts={counts}
+                  activeFilter={statusFilter}
+                  onFilterChange={setStatusFilter}
+                />
               </div>
 
-              {/* Bottom Section: Live Vehicle Register (Left) + HR Action Panel (Right) */}
-              <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5 items-stretch">
-                <div className="xl:col-span-8">
-                  <LiveVehicleRegister
-                    vehicles={vehicles}
-                    searchQuery={searchQuery}
-                    onSearchChange={setSearchQuery}
-                    statusFilter={statusFilter}
-                    onStatusFilterChange={setStatusFilter}
-                    onSelectVehicle={setSelectedVehicle}
-                  />
+              {/* Scrollable Dashboard Content below KPI Cards */}
+              <div className="flex-1 overflow-y-auto px-3.5 sm:px-4 pb-4 space-y-3.5">
+                {/* Middle Section: 3D Animation Scene (Left) + Status Donut & Live Feed (Right) */}
+                <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5 items-stretch">
+                  <div className="xl:col-span-8 flex flex-col">
+                    <VehicleMovementScene
+                      insideFactoryCount={counts.insideFactory}
+                      inTransitCount={counts.inTransit}
+                      gateInToday={gateInToday}
+                      gateOutToday={gateOutToday}
+                      onTriggerGateIn={handleTriggerGateIn}
+                      onTriggerGateOut={handleTriggerGateOut}
+                      onFilterStatus={setStatusFilter}
+                    />
+                  </div>
+                  <div className="xl:col-span-4 flex flex-col gap-3.5">
+                    <VehicleStatusChart
+                      counts={counts}
+                      activeFilter={statusFilter}
+                      onFilterChange={setStatusFilter}
+                    />
+                    <LiveMovementFeed
+                      movements={movements}
+                      onViewAll={() => setActiveTab('trips-transit')}
+                    />
+                  </div>
                 </div>
-                <div className="xl:col-span-4 flex flex-col">
-                  <HrActionPanel
-                    counts={counts}
-                    onFilterStatus={handleFilterFromPanel}
-                    onViewAll={() => setActiveTab('vehicle-register')}
-                  />
+
+                {/* Bottom Section: Live Vehicle Register (Left) + HR Action Panel (Right) */}
+                <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5 items-stretch">
+                  <div className="xl:col-span-8">
+                    <LiveVehicleRegister
+                      vehicles={vehicles}
+                      searchQuery={searchQuery}
+                      onSearchChange={setSearchQuery}
+                      statusFilter={statusFilter}
+                      onStatusFilterChange={setStatusFilter}
+                      onSelectVehicle={setSelectedVehicle}
+                    />
+                  </div>
+                  <div className="xl:col-span-4 flex flex-col">
+                    <HrActionPanel
+                      counts={counts}
+                      onFilterStatus={handleFilterFromPanel}
+                      onViewAll={() => setActiveTab('vehicle-register')}
+                    />
+                  </div>
                 </div>
               </div>
             </div>
           )}
 
-          {activeTab === 'vehicle-register' && (
-            <VehicleRegisterPage
-              vehicles={vehicles}
-              onSelectVehicle={setSelectedVehicle}
-              onOpenNewPass={() => setIsNewPassOpen(true)}
-            />
-          )}
+          {activeTab !== 'overview' && (
+            <div className="flex-1 overflow-y-auto p-3.5 sm:p-4">
+              {activeTab === 'vehicle-register' && (
+                <VehicleRegisterPage
+                  vehicles={vehicles}
+                  onSelectVehicle={setSelectedVehicle}
+                  onOpenNewPass={() => setIsNewPassOpen(true)}
+                />
+              )}
 
-          {activeTab === 'gate-passes' && (
-            <GatePassesPage
-              vehicles={vehicles}
-              onSelectVehicle={setSelectedVehicle}
-              onOpenNewPass={() => setIsNewPassOpen(true)}
-              onChangeStatus={handleChangeStatus}
-            />
-          )}
+              {activeTab === 'gate-passes' && (
+                <GatePassesPage
+                  vehicles={vehicles}
+                  onSelectVehicle={setSelectedVehicle}
+                  onOpenNewPass={() => setIsNewPassOpen(true)}
+                  onChangeStatus={handleChangeStatus}
+                />
+              )}
 
-          {activeTab === 'trips-transit' && (
-            <TripsTransitPage
-              movements={movements}
-              vehicles={vehicles}
-              onChangeStatus={handleChangeStatus}
-            />
-          )}
+              {activeTab === 'trips-transit' && (
+                <TripsTransitPage
+                  movements={movements}
+                  vehicles={vehicles}
+                  onChangeStatus={handleChangeStatus}
+                />
+              )}
 
-          {activeTab === 'reports' && <ReportsPage vehicles={vehicles} counts={counts} />}
+              {activeTab === 'reports' && <ReportsPage vehicles={vehicles} counts={counts} />}
 
-          {activeTab === 'settings' && (
-            <SettingsPage activeRole={activeRole} onRoleChange={setActiveRole} />
+              {activeTab === 'settings' && (
+                <SettingsPage activeRole={activeRole} onRoleChange={setActiveRole} />
+              )}
+            </div>
           )}
         </main>
       </div>
