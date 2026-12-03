@@ -1,5 +1,15 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Car } from 'lucide-react';
+
+const CAR_PALETTES = [
+  { bodyLight: '#facc15', roofColor: '#eab308', bodyDark: '#a16207' }, // Pearl Yellow
+  { bodyLight: '#22c55e', roofColor: '#16a34a', bodyDark: '#14532d' }, // Emerald Green
+  { bodyLight: '#3b82f6', roofColor: '#2563eb', bodyDark: '#1e3a8a' }, // Sapphire Blue
+  { bodyLight: '#f59e0b', roofColor: '#d97706', bodyDark: '#78350f' }, // Sunset Amber
+  { bodyLight: '#94a3b8', roofColor: '#64748b', bodyDark: '#334155' }, // Metallic Silver
+  { bodyLight: '#ef4444', roofColor: '#dc2626', bodyDark: '#7f1d1d' }, // Crimson Red
+  { bodyLight: '#06b6d4', roofColor: '#0891b2', bodyDark: '#164e63' }, // Midnight Cyan
+];
 
 function RealisticCar({ id, bodyLight, bodyDark, roofColor, path, dur, begin = '0s' }) {
   const gradId = `carBody-${id}`;
@@ -78,6 +88,16 @@ export default function VehicleMovementScene({
   onFilterStatus,
 }) {
   const [gatePulse, setGatePulse] = useState(null);
+  const [carColors, setCarColors] = useState([0, 1, 2, 3, 4]);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCarColors((prev) =>
+        prev.map(() => Math.floor(Math.random() * CAR_PALETTES.length))
+      );
+    }, 5500);
+    return () => clearInterval(timer);
+  }, []);
 
   const handleGateInClick = () => {
     setGatePulse('in');
@@ -145,9 +165,7 @@ export default function VehicleMovementScene({
           {/* 1. Main Horizontal Road Upper Lane (Right -> Left, full track) */}
           <RealisticCar
             id="yellow-main"
-            bodyLight="#facc15"
-            roofColor="#eab308"
-            bodyDark="#a16207"
+            {...CAR_PALETTES[carColors[0]]}
             path="M 645,342 L 205,342"
             dur="11.5s"
             begin="0s"
@@ -156,9 +174,7 @@ export default function VehicleMovementScene({
           {/* 2. Gate IN Entry Road -> Lower Main Road -> Outer Right Service Lane UP */}
           <RealisticCar
             id="green-in"
-            bodyLight="#22c55e"
-            roofColor="#16a34a"
-            bodyDark="#14532d"
+            {...CAR_PALETTES[carColors[1]]}
             path="M 122,555 L 154,395 Q 162,360 205,360 L 664,360 Q 704,360 702,250 L 664,95"
             dur="16s"
             begin="1s"
@@ -167,9 +183,7 @@ export default function VehicleMovementScene({
           {/* 3. Inner Right Service Lane DOWN -> Gate OUT Exit Road (opposite lane, zero collision) */}
           <RealisticCar
             id="blue-service"
-            bodyLight="#3b82f6"
-            roofColor="#2563eb"
-            bodyDark="#1e3a8a"
+            {...CAR_PALETTES[carColors[2]]}
             path="M 646,95 L 686,250 Q 694,300 704,360 L 738,555"
             dur="13s"
             begin="2.5s"
@@ -178,9 +192,7 @@ export default function VehicleMovementScene({
           {/* 4. Outside / On Road Highway Inner Lane (shifted right onto asphalt) */}
           <RealisticCar
             id="amber-hwy"
-            bodyLight="#f59e0b"
-            roofColor="#d97706"
-            bodyDark="#78350f"
+            {...CAR_PALETTES[carColors[3]]}
             path="M 786,175 L 974,555"
             dur="9.5s"
             begin="0s"
@@ -189,9 +201,7 @@ export default function VehicleMovementScene({
           {/* 5. Outside / On Road Highway Outer Lane (shifted right onto asphalt) */}
           <RealisticCar
             id="silver-hwy"
-            bodyLight="#94a3b8"
-            roofColor="#64748b"
-            bodyDark="#334155"
+            {...CAR_PALETTES[carColors[4]]}
             path="M 820,170 L 998,535"
             dur="10.5s"
             begin="4.5s"
